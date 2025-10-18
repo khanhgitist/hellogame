@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Hello Button</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, sans-serif;
+      background: #f6f6f6;
+    }
+    button {
+      font-size: 20px;
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: transform 120ms ease;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+    button:active { transform: scale(0.98); }
+  </style>
+</head>
+<body>
+  <button id="hello" aria-live="polite">hello</button>
+
+  <script>
+    const btn = document.getElementById('hello');
+
+    btn.addEventListener('click', () => {
+      // Increase font size by 4px each click.
+      const cs = window.getComputedStyle(btn);
+      const current = parseFloat(cs.fontSize);
+      const next = current + 4;
+      btn.style.fontSize = next + 'px';
+
+      // Give it a little extra padding as it grows so it stays comfy.
+      const padY = Math.max(12, (next - 8));
+      const padX = Math.max(20, (next + 0));
+      btn.style.padding = `${padY}px ${padX}px`;
+    });
+  </script>
+</body>
+</html>
